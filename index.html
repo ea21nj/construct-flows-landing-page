@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Construct Flows | Construction Workflow Systems</title>
+  <meta name="description" content="Construct Flows helps specialty subcontractors clean up sales, estimating, handoff, and operations workflows before the cracks cost margin." />
+  <meta property="og:title" content="Construct Flows | Construction Workflow Systems" />
+  <meta property="og:description" content="Practical workflow systems for specialty subcontractors that need fewer loose ends from lead to project handoff." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --yellow: #FFB800;
+      --black: #111111;
+      --paper: #F2F1ED;
+      --white: #FFFFFF;
+      --gray: #555555;
+      --line: #E2E1DC;
+      --radius: 4px;
+      --headline: 'Barlow Condensed', Impact, sans-serif;
+      --body: Inter, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--black);
+      background:
+        linear-gradient(90deg, rgba(17,17,17,.04) 1px, transparent 1px),
+        linear-gradient(rgba(17,17,17,.04) 1px, transparent 1px),
+        var(--paper);
+      background-size: 44px 44px;
+      font-family: var(--body);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 2px solid var(--black);
+      background: rgba(242,241,237,.94);
+      backdrop-filter: blur(10px);
+    }
+    .nav-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      min-height: 72px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--headline);
+      font-weight: 800;
+      font-size: 28px;
+      text-transform: uppercase;
+      letter-spacing: -.02em;
+    }
+    .logo {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--black);
+      background: var(--yellow);
+      box-shadow: 4px 4px 0 var(--black);
+    }
+    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+    .nav-links a { border-bottom: 2px solid transparent; }
+    .nav-links a:hover { border-color: var(--black); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 14px 18px;
+      border: 2px solid var(--black);
+      border-radius: var(--radius);
+      background: var(--white);
+      color: var(--black);
+      box-shadow: 5px 5px 0 var(--black);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+    }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--black); }
+    .btn-yellow { background: var(--yellow); }
+    .btn-dark { background: var(--black); color: var(--white); }
+
+    .badge, .kicker, .number, .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--black);
+      border-radius: 999px;
+      background: var(--yellow);
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .pill { background: var(--white); }
+    .number { border-radius: var(--radius); min-width: 54px; height: 34px; font-family: var(--headline); font-size: 24px; letter-spacing: 0; padding: 0; }
+
+    .hero {
+      border-bottom: 2px solid var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: auto -80px -160px auto;
+      width: 420px;
+      height: 420px;
+      border: 2px solid rgba(17,17,17,.18);
+      transform: rotate(24deg);
+      pointer-events: none;
+    }
+    .hero-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, .75fr);
+      gap: 0;
+      min-height: 680px;
+      align-items: stretch;
+    }
+    .hero-copy-block {
+      padding: clamp(56px, 8vw, 96px) clamp(0px, 3vw, 36px) clamp(56px, 8vw, 96px) 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    h1, h2, h3 {
+      font-family: var(--headline);
+      text-transform: uppercase;
+      line-height: .88;
+      letter-spacing: -.03em;
+      margin: 0;
+    }
+    h1 { font-size: clamp(64px, 12vw, 148px); max-width: 900px; }
+    h2 { font-size: clamp(46px, 7vw, 86px); max-width: 900px; }
+    h3 { font-size: clamp(30px, 4vw, 44px); }
+    .hero-copy, .section-copy { color: var(--gray); font-size: clamp(17px, 2vw, 21px); line-height: 1.55; font-weight: 600; max-width: 760px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
+
+    .proof-card {
+      align-self: center;
+      border: 2px solid var(--black);
+      background: var(--white);
+      box-shadow: 10px 10px 0 var(--black);
+    }
+    .proof-card header { padding: 22px; border-bottom: 2px solid var(--black); background: var(--yellow); }
+    .proof-card h3 { font-size: 42px; }
+    .proof-list { list-style: none; padding: 0; margin: 0; }
+    .proof-list li {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 14px;
+      padding: 18px 22px;
+      border-bottom: 2px solid var(--line);
+      font-weight: 800;
+    }
+    .proof-list li:last-child { border-bottom: 0; }
+
+    section { padding: 76px 0; border-bottom: 2px solid var(--black); }
+    .section-inner { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+    .split { display: grid; grid-template-columns: .9fr 1.1fr; gap: 36px; align-items: start; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 2px solid var(--black); background: var(--white); }
+    .card {
+      min-height: 260px;
+      padding: 24px;
+      border-right: 2px solid var(--black);
+      background: var(--white);
+    }
+    .card:nth-child(3n) { border-right: 0; }
+    .card:nth-child(n+4) { border-top: 2px solid var(--black); }
+    .card p { color: var(--gray); line-height: 1.55; font-weight: 600; }
+
+    .process { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 2px solid var(--black); background: var(--white); margin-top: 28px; }
+    .step { padding: 24px; border-right: 2px solid var(--black); min-height: 240px; }
+    .step:last-child { border-right: 0; }
+    .step p { color: var(--gray); line-height: 1.55; font-weight: 600; }
+
+    .cta {
+      background: var(--yellow);
+      text-align: center;
+    }
+    .cta .section-inner { display: grid; justify-items: center; gap: 20px; }
+    .cta p { max-width: 760px; color: var(--black); font-weight: 700; }
+
+    .footer { background: var(--black); color: var(--white); }
+    .footer-inner { width: min(1180px, calc(100% - 32px)); min-height: 84px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 18px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; font-size: 12px; }
+
+    @media (max-width: 920px) {
+      .hero-inner, .split { grid-template-columns: 1fr; }
+      .hero-inner { min-height: unset; padding-bottom: 48px; }
+      .grid, .process { grid-template-columns: 1fr; }
+      .card, .card:nth-child(3n), .step { border-right: 0; border-bottom: 2px solid var(--black); }
+      .card:last-child, .step:last-child { border-bottom: 0; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top"><span class="logo">CF</span><span>Construct Flows</span></a>
+      <div class="nav-links">
+        <a href="#problems">Problems</a>
+        <a href="#systems">Systems</a>
+        <a href="#process">Process</a>
+        <a href="mailto:hello@constructionflows.com?subject=Construct%20Flows%20workflow%20review">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy-block">
+          <div class="badge">Workflow systems for specialty subcontractors</div>
+          <h1>Fewer loose ends from lead to handoff.</h1>
+          <p class="hero-copy">Construct Flows helps construction teams tighten the messy middle: lead intake, estimating, proposal follow-up, customer decisions, project handoff, billing backup, and the daily admin loops that quietly tax the business.</p>
+          <div class="hero-actions">
+            <a class="btn btn-yellow" href="mailto:hello@constructionflows.com?subject=Construct%20Flows%20workflow%20review">Request workflow review →</a>
+            <a class="btn" href="#systems">See what we fix</a>
+          </div>
+        </div>
+        <aside class="proof-card" aria-label="Construct Flows proof points">
+          <header>
+            <div class="pill">Operating reality</div>
+            <h3>Revenue leaks in the handoffs.</h3>
+          </header>
+          <ul class="proof-list">
+            <li><span class="number">01</span><span>Leads arrive faster than the team can qualify them cleanly.</span></li>
+            <li><span class="number">02</span><span>Estimate status lives in memory, inboxes, and side conversations.</span></li>
+            <li><span class="number">03</span><span>Sales promises reach operations without the context needed to execute.</span></li>
+          </ul>
+        </aside>
+      </div>
+    </header>
+
+    <section id="problems">
+      <div class="section-inner split">
+        <div>
+          <div class="kicker">The usual suspects</div>
+          <h2>Not a people problem. A workflow problem.</h2>
+          <p class="section-copy">Good teams still lose time when the process depends on memory, inbox archaeology, and heroic follow-up. We map the friction and turn it into a simple operating system.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><span class="number">01</span><h3>Lead visibility</h3><p>Know where demand comes from, what closes, and which jobs deserve faster attention.</p></article>
+          <article class="card"><span class="number">02</span><h3>Estimating flow</h3><p>Keep takeoffs, assumptions, revisions, and owner decisions from scattering across tools.</p></article>
+          <article class="card"><span class="number">03</span><h3>Follow-up rhythm</h3><p>Make proposal follow-up consistent without relying on reps to remember every thread.</p></article>
+          <article class="card"><span class="number">04</span><h3>Handoff clarity</h3><p>Move the right scope, exclusions, files, promises, and risk notes into operations.</p></article>
+          <article class="card"><span class="number">05</span><h3>Admin cleanup</h3><p>Reduce duplicate entry, missing backup, and status-update work that burns office time.</p></article>
+          <article class="card"><span class="number">06</span><h3>Decision data</h3><p>Turn fragmented activity into dashboards owners and managers can actually act on.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="systems">
+      <div class="section-inner">
+        <div class="kicker">What we build</div>
+        <h2>Simple systems the crew can actually use.</h2>
+        <p class="section-copy">CRM cleanup, estimating workflow structure, monday.com boards, Notion operating notes, intake forms, automations, reminders, handoff checklists, and management dashboards — designed around how the business already works.</p>
+        <div class="process">
+          <article class="step"><span class="number">01</span><h3>Map</h3><p>Trace the workflow from first inquiry to project startup and find the costly gaps.</p></article>
+          <article class="step"><span class="number">02</span><h3>Simplify</h3><p>Remove duplicate steps, unclear ownership, and dead-end status fields.</p></article>
+          <article class="step"><span class="number">03</span><h3>Systemize</h3><p>Build the boards, forms, automations, templates, and reporting layer.</p></article>
+          <article class="step"><span class="number">04</span><h3>Adopt</h3><p>Document the operating rhythm so the workflow survives real jobsite pressure.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="cta">
+      <div class="section-inner">
+        <div class="kicker">Start small</div>
+        <h2>Pick one messy workflow. Make it boring.</h2>
+        <p class="section-copy">The first win is usually obvious: proposal follow-up, lead routing, estimate status, change-order backup, or sales-to-ops handoff. We make it visible, assignable, measurable, and repeatable.</p>
+        <a class="btn btn-dark" href="mailto:hello@constructionflows.com?subject=Construct%20Flows%20workflow%20review">Start a workflow review</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© Construct Flows</span>
+      <span>Better workflows. Fewer loose ends.</span>
+    </div>
+  </footer>
+</body>
+</html>

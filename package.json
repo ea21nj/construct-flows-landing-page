@@ -1,0 +1,14 @@
+{
+  "name": "construct-flows-landing-page",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Standalone Construct Flows landing page for construction workflow systems.",
+  "scripts": {
+    "start": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "devDependencies": {
+    "vite": "latest"
+  }
+}
